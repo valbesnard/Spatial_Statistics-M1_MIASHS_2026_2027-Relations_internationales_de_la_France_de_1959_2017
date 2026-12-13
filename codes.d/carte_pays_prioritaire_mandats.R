@@ -68,7 +68,6 @@ print(
       name = "Nombre de visites"
     ) +
     labs(
-      title = "Trois premiers déplacements par mandat",
       x = NULL,
       y = NULL
     ) +

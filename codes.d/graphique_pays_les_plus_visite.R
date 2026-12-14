@@ -40,7 +40,7 @@ print(ggplot(deplacements_top10,
                   aes(x = as.Date("2019-09-01"), y = pays, label = total),
                   hjust = 0.5,
                   fontface = "bold", size = 3.5,
-                  color = "#3f007d") +
+                  color = "#0077C7") +
         # En-tête de la colonne
         annotate("text",
                  x = as.Date("2019-09-01"),
@@ -50,7 +50,7 @@ print(ggplot(deplacements_top10,
                  fontface = "bold", size = 3) +
         geom_point(size = 1.5, 
                    alpha = 0.9, 
-                   color = "#3f007d") +
+                   color = "#0077C7") +
         scale_x_date(
           limits = as.Date(c("1957-01-01", "2021-01-01")),
           breaks = as.Date(c("1960-01-01",

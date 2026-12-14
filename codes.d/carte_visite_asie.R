@@ -3,7 +3,7 @@ nb_visite_asie <- deplacements_sf %>%
   mutate(
     periode = if_else(
       annee_du_voyage < 1991,
-      "De 1957 à 1990",
+      "De 1959 à 1990",
       "De 1991 à 2017"
     )
   ) %>%
@@ -38,7 +38,7 @@ nb_visite_asie <- nb_visite_asie %>%
 
 # Création du fond de carte pour les deux périodes
 carte_asie <- bind_rows(
-  asie %>% mutate(periode = "De 1957 à 1990"),
+  asie %>% mutate(periode = "De 1959 à 1990"),
   asie %>% mutate(periode = "De 1991 à 2017")
 ) %>%
   left_join(
@@ -50,7 +50,7 @@ carte_asie <- bind_rows(
   mutate(
     periode = factor(
       periode,
-      levels = c("De 1957 à 1990", "De 1991 à 2017")
+      levels = c("De 1959 à 1990", "De 1991 à 2017")
     ),
     nombre_de_visite = tidyr::replace_na(nombre_de_visite, 0),
     categorie = case_when(

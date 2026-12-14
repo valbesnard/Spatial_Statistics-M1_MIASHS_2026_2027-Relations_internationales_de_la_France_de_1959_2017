@@ -9,8 +9,8 @@ pays_exclus <- c(
 # 1. Nombre de visites par pays et par période + catégories
 visites_par_periode <- deplacements_sf %>%
   filter(!pays %in% pays_exclus) %>%
-  mutate(periode = if_else(annee_du_voyage < 1991, "De 1957 à 1990", "De 1991 à 2017"),
-         periode = factor(periode, levels = c("De 1957 à 1990", "De 1991 à 2017"))) %>%
+  mutate(periode = if_else(annee_du_voyage < 1991, "De 1959 à 1990", "De 1991 à 2017"),
+         periode = factor(periode, levels = c("De 1959 à 1990", "De 1991 à 2017"))) %>%
   group_by(periode, pays, code_pays) %>%
   summarise(nombre_de_visite = n(),
             geometry = first(geometry),

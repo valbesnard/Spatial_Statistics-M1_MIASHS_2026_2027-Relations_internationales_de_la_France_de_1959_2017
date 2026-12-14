@@ -1,10 +1,10 @@
 # 1. Nombre de visites par pays et par période
-pays_exclus <- c("Maroc", "Algérie", "Tunisie", "Egypte", "Libye", "Syrie", "Irak", "Iran", "Arménie")
+pays_exclus <- c("France","Maroc", "Algérie", "Tunisie", "Egypte", "Libye", "Syrie", "Irak", "Iran", "Arménie")
 
 visites_par_periode_europe <- deplacements_sf %>% 
   filter(!pays %in% pays_exclus) %>% 
-  mutate(periode = if_else(annee_du_voyage < 1991, "1957-1990", "1991-2017"),
-         periode = factor(periode, levels = c("1957-1990", "1991-2017"))) %>% 
+  mutate(periode = if_else(annee_du_voyage < 1991, "1959-1990", "1991-2017"),
+         periode = factor(periode, levels = c("1959-1990", "1991-2017"))) %>% 
   group_by(periode, pays, code_pays) %>% 
   summarise(nombre_de_visite = n(),
             geometry = first(geometry),
@@ -15,7 +15,8 @@ visites_par_periode_europe <- deplacements_sf %>%
          categorie = as.character(categorie)) %>% 
   arrange(nombre_de_visite)
 
-
+visites_par_periode_europe %>% 
+  filter(pays == "Andorre") 
 
 # 2. Carte : les deux périodes côte à côte, centrées sur l'Europe
 print(ggplot() +

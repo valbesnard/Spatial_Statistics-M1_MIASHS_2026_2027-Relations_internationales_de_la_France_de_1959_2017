@@ -8,6 +8,20 @@ Pour la réalisation de ce projet, le jeu de données suivant a été utilisé :
 
 Le projet a été réalisé par Valentin BESNARD et Alec DE BONET D’OLEON.
 
+## Organisation du projet
+
+`main.qmd` : Fichier principal.
+
+`codes.d` : Répertoire des codes R pour l'importation des packages, la préparation des données et la génération des graphiques
+
+`datas.d` : Répertoire contenant le jeu de données, la version originale et une copie nettoyée des doublons.
+
+`rendus.d` : Répertoire contenant les fichiers PDF et HTML généré par RStudio.
+
+`styles.d` : Répertoire contenant les fichiers pour le formatage des fichiers PDF et HTML.
+
+`references.bib` : Fichier servant à la génération de la bibliographie.
+
 ## Pré-requis
 
 ### Git
@@ -54,6 +68,6 @@ git clone https://github.com/valbesnard/Spatial_Statistics-M1_MIASHS_2026_2027-R
 
 ## Rendu du projet
 
-Les rendus générés sont disponibles dans le dossier `rendu.d`.
+Les rendus générés sont disponibles dans le dossier `rendus.d`.
 
 Pour générer les rendus, ouvrir le fichier `main.qmd` dans RStudio, puis cliquer sur **Render**.

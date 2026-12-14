@@ -172,7 +172,7 @@ La France a très régulièrement effectué des déplacements diplomatiques aux 
 
 Pour les États-Unis, on observe ([@fig-deplacements-top10]) assez peu de visites avant la fin du mandat de Giscard d'Estaing (environ 1976). Cela s'explique par des relations plus distantes pendant le mandat de De Gaulle et son héritage [@diploFranceUSA]. Une volonté de rééquilibrer les relations entre la France, la Grande-Bretagne et les États-Unis engendre un refroidissement diplomatique. On observe ensuite un grand nombre de visites à intervalles assez réguliers sur tout le reste de la période, sauf autour de 2003. Comme mentionné dans le paragraphe précédent, cette rupture est due au refus de la France d'intervenir en Irak. 
 
-Le Canada cumule un bon nombre de visites avec 34 au total. C'est un pays membre de l'OTAN, du G7/G8 et dont l'une des régions, le Québec, partage une connivence historique et linguistique avec la France. La majeure partie des déplacements s'explique donc par l'organisation des G7/G8, mais aussi des sommets sur la Francophonie au Canada. Paradoxalement, la proximité avec le Québec a été une source de refroidissement diplomatique. La France a eu un placement politique ambigu avec le mouvement indépendantiste québécois. Le creux post entre 1967 et 1979 intervient après la visite de De Gaulle où le président a dit "Vive le Québec libre !" [@Diploquebeclibre]. 
+Le Canada cumule un bon nombre de visites avec 34 au total. C'est un pays membre de l'OTAN, du G7/G8 et dont l'une des régions, le Québec, partage une connivence historique et linguistique avec la France. La majeure partie des déplacements s'explique donc par l'organisation des G7/G8, mais aussi des sommets sur la Francophonie au Canada. Paradoxalement, la proximité avec le Québec a été une source de refroidissement diplomatique. La France a eu un placement politique ambigu avec le mouvement indépendantiste québécois. Le creux post entre 1967 et 1979 intervient après la visite de De Gaulle où le président a dit "Vive le Québec libre !" [@DiploQuebeclibre]. 
 
 # A Contrario, des continents bien moins visités
 
@@ -243,6 +243,20 @@ source("./codes.d/carte_Oceanie_pre_post_91.R")
 ```
 
 L'Océanie est le continent le plus délaissé des trois ([@fig-carte-oceanie]). Avant 1991, l'Australie reçoit deux visites et la Nouvelle-Zélande aucune. Après 1991, la Nouvelle-Zélande ne reçoit qu'une seule visite et l'Australie n'apparaît plus du tout sur la carte. La Papouasie-Nouvelle-Guinée et les États insulaires du Pacifique ne sont jamais visités. Cette absence s'explique certainement, en partie, par l'éloignement géographique. Cela peut aussi s'expliquer par le fait que la France privilégie des visites sur ses territoires dans la région (Wallis-et-Futuna, Polynésie Française et Nouvelle-Calédonie) qui ne sont pas comptées comme des déplacements à l'étranger.
+
+# Conclusion
+
+L'analyse des déplacements internationaux des Présidents de la République et des Premiers ministres français de 1959 à 2017 met en évidence une diplomatie française centrée autour de quelques partenaires privilégiés, dont la répartition évolue au gré des transformations géopolitiques et économiques mondiales. 
+
+En premier lieu, nos résultats montrent une prépondérance du président dans les déplacements internationaux et que le Premier ministre intervient davantage dans les relations européennes. Cette répartition montre une complémentarité entre les deux fonctions quant à la conduite des relations internationales de la France.
+
+Ensuite, l'Europe occidentale et l'Amérique du Nord restent, sur le long terme, les principaux pôles de déplacement de la diplomatie française. L'amitié franco-allemande est très visible quant à la place que prend l'Allemagne dans les déplacements internationaux. De plus, malgré des périodes de froid diplomatique, les États-Unis et le Canada occupent une place importante.
+
+La comparaison des périodes 1959-1990 et 1991-2017 ont permit de révéler plusieurs évolutions. La fin de la guerre froide et les transformation de l'ordre international engrange une croissance d'intérêt pour l'Asie et notamment la Chine et l'Inde. Cette évolution traduit l’accroissement de la place des puissances émergentes dans les relations internationales française.
+
+En somme, les déplacements internationaux de la France représentent un indicateur intéressant pour évaluer les priorités diplomatiques d'une période. Cependant, elles sont loin d'être le seul indicateur à regarder si nous souhaitions réaliser une analyse exhaustive, nous n'avons pas étudié l'intensité des échanges économiques, les déplacements accueillis en France, l'état des relations à un instant t ou encore la répartition et le nombre de délégations françaises dans le monde.
+
+A travers ce travail, nous avons mis en évidence les grandes orientations géographique de la diplomatie française sous la Ve République.
 
 \clearpage
 \onecolumn

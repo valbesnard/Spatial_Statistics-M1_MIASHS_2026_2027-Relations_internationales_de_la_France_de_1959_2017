@@ -30,7 +30,7 @@ print(
       expand = expansion(mult = c(0, 0.15))
     ) +
     labs(
-      #title = "Top 5 des destinations internationales des Premiers ministres",
+      title = "Principales destinations internationales des Premiers ministres",
       x = "Part des déplacements internationaux",
       y = "Pays"
     ) +

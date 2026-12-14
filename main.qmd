@@ -48,14 +48,19 @@ source("./codes.d/préparation_données.R")
 # Introduction
 
 Nous analyserons, dans ce document, quelques grands axes des relations internationales de la France à travers les déplacements à l'étranger des présidents et premiers ministres sous la Vème République de 1959 à 2017.
+
 Ce projet s'inscrit dans le cadre du module de "Spatial Statistics" réalisé en première année de Master MIASHS à l'université Lyon 2 afin de montrer notre capacité à mettre en application les enseignements du module sur les packages R "simple features" et/ou "terra".
+
 Pour la réalisation de ce travail, nous avons exploité les données recensant les déplacements des présidents et premiers ministres depuis 1945 [@dataGouvDeplacements]. Les analyses se basent sur les informations extraites du jeu de données et nos connaissances sur le sujet, accompagnées de redirection vers les pages Wikipédia adéquates.
+
 Concernant notre jeu de données, nous avions au départ 2740 lignes pour les déplacements en France et à l'internationale. Après exclusion des déplacements au niveau national, nous atteignons les 1257 lignes pour les déplacements entre 1945 et 2018. Sur la période 1959 à 2017, nous avons un registre de 1092 déplacements auquel nous avons supprimé 28 entrées qui faisaient doublon. Au total, nous avons 1064 déplacements pour notre analyse.
+
 Dans le cadre de nos analyses temporelles, nous avons choisi de distinguer deux périodes : la première s'étendant de 1959 à 1990, et la seconde de 1991 à 2017. Nous faisons le choix de cette distinction puisque entre 1959 et 2017, les cartes et les relations internationales ont connu de nombreuses évolutions. Nous avons pris pour date pivot 1991 pour sa symbolique de fin de la guerre froide avec la dislocation de l'URSS. De plus, aux alentours de cette même date, d'autres évènements importants pour notre analyse se sont produits : la chute du mur de Berlin et réunification allemande entre novembre 1989 et octobre 1990 ; la demande d'adhésion de la Chine au General Agreement on Tariffs and Trade (GATT) (prédécesseur à l'OMC) dans les années 1980 et 1990; la dislocation de la Yougoslavie en juin 1991; la signature du traité de Maastricht en 1992...
 
 # Quelle fonction prédomine dans les déplacements à l'international ?
 
 Avant de commencer à analyser les relations internationales de la France et leur évolution. Nous souhaitons d'abord nous demander, quelle fonction, parmi le Premier ministre et le Président de la République, effectue les déplacements à l'international.
+
 Sur un total de 1064 déplacements, le Président de la République a effectué 660 déplacements (~62%) et le Premier ministre 404 déplacements (~38%) ([@fig-repartition-deplacement-etranger]).
 
 ```{r}
@@ -87,29 +92,32 @@ source("./codes.d/graphique_top_pm.R")
 ```
 
 Dans les cinq pays les plus visités par le Premier ministre, quatre pays européens concentrent à eux seuls 30,4% des déplacements. Cette large prédominance, peut s'expliquer par une suite de facteurs, il s'agit d'abord des pays frontaliers (terrestre ou maritime) à la France. De plus, ceux sont quatre membres historiques de la Communauté européenne du charbon et de l'acier (future Union Européenne) [@wikipediaCECA], dont trois des membres fondateurs. La Belgique héberge une partie des institutions européennes. Et l'Allemagne et la France ont tissé un fort lien diplomatique via des partenariats depuis les traités de l’Élysée et d’Aix-la-Chapelle en 1963 [@diploCooperationFrancoAllemande]. La mention du Canada peut surprendre, excepté que dans le cadre de l'OIF [@wikipediaOIF], la France entretient des liens diplomatiques avec les nations francophones et certaines région tel que le Québec.
+
 En conclusion de cette première partie, le Président de la République effectue la majorité des déplacements internationaux. De plus, par l'observation des pays de déplacement des Premiers ministres, nous concluons qu'ils ont des responsabilités dans les relations européennes. Pour renforcer cette idée, le pic des déplacements des Premiers ministres sous Lionel Jospin et Jean-Pierre Raffarin de 1997 à 2005 concorde avec la construction européenne : le Traité d'Amsterdam (1997) ; la naissance de l'euro (1999) ; le Traité de Nice (2000) [@wikipediaUE].
+
 Dans la suite de ce document, nous nous intéresserons sur quels sont les zones privilégiés par la France puis celles où les déplacements se font beaucoup plus rare.
 
 # Des continents privilégiés par la France
 
-Un pays a nécessairement des relations diplomatiques privilégiées avec d'autres. Pour illustrer cela, on s'intéresse d'abord à la carte indiquant le nombre de fois où un pays a été l'une des trois premières destination d'un mandat présidentiel [@fig-3-premiers-deplacements]. Un pays choisi pour les premières visite d'un mandat indique une attention toute particulière donnée à la relation diplomatique avec celui-ci. 
+Un pays a nécessairement des relations diplomatiques privilégiées avec d'autres. Pour illustrer cela, on s'intéresse d'abord à la carte indiquant le nombre de fois où un pays a été l'une des trois premières destination d'un mandat présidentiel ([@fig-3-premiers-deplacements]). Un pays choisi pour les premières visite d'un mandat indique une attention toute particulière donnée à la relation diplomatique avec celui-ci. 
 
 ```{r}
 #| echo: false
 #| output: true
 #| fig-width: 10
-#| fig-height: 8
+#| fig-height: 7
 #| fig-dpi: 450
-#| out-width: 100%
-#| fig-cap: "Carte indiquant le nombre de fois où un pays a été l'une des trois premières destination d'un mandat présidentiel"
+#| out-width: 75%
+#| fig-env: figure* # Permet d'avoir un figure qui prend 2 colonne
+#| fig-pos: "t" # Position de la figure
+#| fig-cap: "Fréquence d'apparition des pays parmi les trois premières destinations présidentielles"
 #| label: fig-3-premiers-deplacements
 source("./codes.d/carte_pays_prioritaire_mandats.R")
 ```
-On remarque une forte concentration des premières visites en Europe de l'Ouest et en Amérique du Nord. Les États-Unis sont ceux qui ont été visités en premier le plus de fois avec 4 visites. Beaucoup de pays de l'Ouest européen ont reçu 2 visties ou plus (L'Allemagne, les Pays-Bas, l'Espagne, le Royaume-Uni) et 12 des 22 pays apparaissant sur la carte sont européens. En dehors, aucun autre pays a été choisi plus d'une fois comme première destination. On trouve beaucoup d'anciennes colonies françaises (Côte d'Ivoire, Maroc, Djibouti, les Comores), La République démocratique du Congo et l'Arabie Saoudite. 
 
+On remarque une forte concentration des premières visites en Europe de l'Ouest et en Amérique du Nord. Les États-Unis sont ceux qui ont été visités en premier le plus de fois avec 4 visites. Beaucoup de pays de l'Ouest européen ont reçu 2 visites ou plus (L'Allemagne, les Pays-Bas, l'Espagne, le Royaume-Uni) et 12 des 22 pays apparaissant sur la carte sont européens. En dehors, aucun autre pays n'a été choisi plus d'une fois comme première destination. On retrouve plusieurs anciennes colonies françaises : Côte d'Ivoire, Maroc, Djibouti, les Comores. Où encore La République démocratique du Congo et l'Arabie Saoudite. 
 
-Beaucoup des pays mentionné ci-dessus font partie des 10 pays les plus visités entre 1958 et 2017 [@fig-deplacements-top10]. Le graphique représente 11 pays car la Suisse et le Portugal sont dixième ex aequo.
-
+Beaucoup des pays mentionné ci-dessus font partie des 10 pays les plus visités entre 1958 et 2017 ([@fig-deplacements-top10]). Le graphique représente 11 pays car la Suisse et le Portugal sont dixième ex æquo.
 
 ```{r}
 #| echo: false
@@ -117,17 +125,17 @@ Beaucoup des pays mentionné ci-dessus font partie des 10 pays les plus visités
 #| fig-width: 10
 #| fig-height: 8
 #| fig-dpi: 450
-#| out-width: 100%
-#| fig-cap: "Répartition des visites diplomatiques dans les 11 pays les plus visités au total sur la période 1958 - 2017"
+#| fig-env: figure*
+#| out-width: 75%
+#| fig-cap: "Répartition des visites diplomatiques dans les onze pays les plus visités au total sur la période 1958 - 2017."
 #| label: fig-deplacements-top10
 
 source("./codes.d/graphique_pays_les_plus_visite.R")
 ```
+
 Il apparaît donc que la France entretien des relations diplomatiques privilégiées avec les pays Européens et deux pays de l'Amérique du Nord : les États-Unis et le Canada.
 
 ## Une concentration particulière sur l'Europe
-
-
 
 ```{r}
 #| echo: false
@@ -135,37 +143,36 @@ Il apparaît donc que la France entretien des relations diplomatiques privilégi
 #| fig-width: 10
 #| fig-height: 8
 #| fig-dpi: 450
-#| out-width: 100%
-#| fig-cap: "Nombre de visites diplomatiques par pays et par période 1957-1990 et 1991-2017"
-#| label: fig-deplacements-européens
+#| out-width: 90%
+#| fig-cap: "Nombre de visites par pays en Europe selon la période : 1957-1990; 1991-2017."
+#| label: fig-deplacements-europeens
 
 source("./codes.d/carte_visite_Europe.R")
 ```
 
-Les pays européens ont tous reçu au moins une visite à l'excpetion de la Slovaquie, l'Albanie, la Biélorussie et la Slovénie. Le bloc de pays en gris à l'Est avant 1991 vient du fait que ces pays faisait partie du territoire de l'URSS, on considère donc qu'ils ont reçu plus de 10 visites. Les pays de l'Ouest européen sont particulièrement plus visité. L'Espagne, le Portugal, le Royaume-Uni, la Belgique, l'Allemagne, la Suisse, et l'Italie ont tous reçu plus de 10 visites sur la période post 1991. Beaucoup d'entres eux en avait déjà reçu tout autant dans la période précédente. C'est un score que n'atteint aucun pays situé plus à l'Est à l'exception de la Russie qui a reçu plus de 10 visites sur les deux périodes [@fig-deplacements-europeens]. 
+Les pays européens ont tous reçu au moins une visite à l'exception de la Slovaquie, l'Albanie, la Biélorussie et la Slovénie. Le bloc de pays en gris à l'Est avant 1991 vient du fait que ces pays faisaient partie du territoire de l'URSS, on considère donc qu'ils ont reçu plus de 10 visites. Les pays de l'Ouest européen sont particulièrement plus visités. L'Espagne, le Portugal, le Royaume-Uni, la Belgique, l'Allemagne, la Suisse et l'Italie ont tous reçu plus de 10 visites sur la période post 1991. Beaucoup d'entre eux en avaient déjà reçu tout autant dans la période précédente. C'est un score que n'atteint aucun pays situé plus à l'Est, à l'exception de la Russie qui a reçu plus de 10 visites sur les deux périodes ([@fig-deplacements-europeens]). 
 
-De manière générale, on observe une intensification des visites diplomatiques pour les pays concernés par l'UE dans les années 90 et jusqu'à 2007 [@fig-deplacements-top10]. Cela est lié aux nombreuses évolutions de l'Union Européenne à cette période, une importante quantité de traités et d'intégrations interviennent : Traité de Maastricht (1993), Traité d'Amsterdam (1997),naissance de l'euro (1999), Traité de Nice (2000) et 17 intégrations de pays entre 90 et 2007 [@HistoireUE].
+De manière générale, on observe une intensification des visites diplomatiques pour les pays concernés par l'Union Européenne dans les 1990 et jusqu'en 2007 ([@fig-deplacements-top10]). Cela est lié aux nombreuses évolutions de l'Union Européenne à cette période, une importante quantité de traités et d'intégrations interviennent : Traité de Maastricht (1993), Traité d'Amsterdam (1997), naissance de l'euro (1999), Traité de Nice (2000) et 17 intégrations de pays entre 1990 et 2007 [@HistoireUE].
 
-Les visites pour l'Allemagne gardent un rythme soutenu et quasi continu sur l'ensemble de la période avec un diminution apparaissant seulement à partir de 2008. C'est le seul pays pour lequelle on observe une telle assiduité dans les visites. Elle est, de très loin, le pays le plus visité avec 121 au total. C'est presque 2 fois plus que son dauphin, la Belgique, avec 68 visites. Cela s'explique par l'amitié franco-allemande née à la suite de la seconde guerre mondiale et renforcée à partir de 1963 par le traité de l'Elysée [@diploCooperationFrancoAllemande]. 
+Les visites pour l'Allemagne gardent un rythme soutenu et quasi continu sur l'ensemble de la période, avec une diminution apparaissant seulement à partir de 2008. C'est le seul pays pour lequel on observe une telle assiduité dans les visites. Elle est, de très loin, le pays le plus visité avec 121 au total. C'est presque 2 fois plus que son dauphin, la Belgique, avec 68 visites. Cela s'explique par l'amitié franco-allemande née à la suite de la Seconde Guerre mondiale et renforcée à partir de 1963 par le traité de l'Élysée [@diploCooperationFrancoAllemande]. 
 
-Le Royaume-Uni, l'Italie et la Belgique, pionniers de l'Union européenne, ont naturellement reçues un très grand nombre de visites au total. La Belgique a reçu une vingtaine de visites en plus. Cela est dû aux institutions de l'UE qu'elle accueille : la Comission et le Conseil.
+Le Royaume-Uni, l'Italie et la Belgique, pionniers de l'Union européenne, ont naturellement reçu un très grand nombre de visites au total. La Belgique a reçu une vingtaine de visites en plus. Cela est dû aux institutions de l'UE qu'elle accueille : la Commission et le Conseil.
 
-La Russie a reçue elle aussi un grand nombre de visite. On observe deux creux des visites entre 1979 et 1984 et à partir de 2014. Elles sont dues à des conflits politiques : l'intervention Russe en Afghanistan pour 1979 et l'annexion de la Crimée en 2014 [@diploFranceRussie]. Le reste du temps les visites sont plutôt régulière avec un pic notable en 2003. Cela est dû à la tradition Gaullo-miterandienne d'indépendance vis à vis des Etats-Unis et de l'alliance contre l'intervention en Irak anglo-americaine formée avec la Russie et l'Allemagne pour le pic de 2003 [@diploChiracRussie].
+La Russie a reçu elle aussi un grand nombre de visites. On observe deux creux des visites entre 1979 et 1984 et à partir de 2014. Elles sont dues à des conflits politiques : l'intervention russe en Afghanistan en 1979 et l'annexion de la Crimée en 2014 [@diploFranceRussie]. Le reste du temps, les visites sont plutôt régulières avec un pic notable en 2003. Cela est dû à la tradition Gaullo-miterandienne d'indépendance vis-à-vis des États-Unis et de l'alliance contre l'intervention en Irak anglo-américaine formée avec la Russie et l'Allemagne pour le pic de 2003 [@diploChiracRussie].
 
-Les relations avec l'Espagne commence elle plus tardivement mais vont être plus intense au début des années 90 et dans les années 2000. On observe une seule visite avant la fin du franquisme (1975) et il faut attendre quelques années avant leur adhésion à l'UE (1986) pour commencer à avoir un rythme de visite plus fréquent.
+Les relations avec l'Espagne commencent elles plus tardivement mais vont être plus intenses au début des années 90 et dans les années 2000. On observe une seule visite avant la fin du franquisme (1975) et il faut attendre quelques années avant leur adhésion à l'UE (1986) pour commencer à avoir un rythme de visite plus fréquent.
 
-Les relations avec le Protugal commencent à peu près au même moment. C'est logique car celui-ci intègre l'UE au même moment. Cependant les visites se feront moins fréquentes que pour son voisin espagnol. On observe tout de même un pic autour des années 2000.
+Les relations avec le Portugal commencent à peu près au même moment. C'est logique car celui-ci intègre l'UE au même moment. Cependant, les visites se feront moins fréquentes que pour son voisin espagnol. On observe tout de même un pic autour des années 2000.
 
-Enfin la Suisse est particulière car en dehors de l'UE. Elle reste néanmoins un partenaire particulier et régulier de la France et de l'europe. Elle accueille aussi des instances internationales comme le second siège de l'ONU ou l'OMS. Sa position neutre aux conflits la fait souvent accueillir médiations ou conférences de paix. Cela explique donc son grand nombre de visite.
-
+Enfin, la Suisse est particulière car en dehors de l'UE. Elle reste néanmoins un partenaire particulier et régulier de la France et de l'Europe. Elle accueille aussi des instances internationales comme le second siège de l'ONU ou l'OMS. Sa position neutre aux conflits la fait souvent accueillir médiations ou conférences de paix. Cela explique donc son grand nombre de visites.
 
 ## Un intérêt pour les Etats-Unis et le Canada
 
-La France a très régulièrement effectué des déplacements diplomatiques aux Etats-Unis et au Canada avec un nombre de visite plus grand pour les Etats-Unis. 
+La France a très régulièrement effectué des déplacements diplomatiques aux États-Unis et au Canada, avec un nombre de visites plus grand pour les États-Unis. 
 
-Pour les Etats-Unis, on observe sur [@fig-deplacements-top-10] assez peu de visite avant la fin du mandat de Giscard d'Estaing (envrion 1976). Cela s'explique par des relations plus distantes pendant le mandat de De Gaulle et son héritage [@diploFranceUSA]. Une volonté de rééquilibrer les relations entre la France, la Grande-Bretagne et les Etats-Unis engendre un refroidissement diplomatique. On observe ensuite un grand nombre de visites à intervalles assez régulier sur tout le reste de la période sauf autour de 2003. Comme mentionné dans le paragraphe précédent, cette rupture est dû au refus de la France d'intervenir en Irak. 
+Pour les États-Unis, on observe ([@fig-deplacements-top10]) assez peu de visites avant la fin du mandat de Giscard d'Estaing (environ 1976). Cela s'explique par des relations plus distantes pendant le mandat de De Gaulle et son héritage [@diploFranceUSA]. Une volonté de rééquilibrer les relations entre la France, la Grande-Bretagne et les États-Unis engendre un refroidissement diplomatique. On observe ensuite un grand nombre de visites à intervalles assez réguliers sur tout le reste de la période, sauf autour de 2003. Comme mentionné dans le paragraphe précédent, cette rupture est due au refus de la France d'intervenir en Irak. 
 
-Le Canada cumule un bon nombre de visite avec 34 au total. C'est un pays membre de l'OTAN, du G7/G8 et dont l'une des régions, le Québec, partage une connivence historique et linguistique la France. La majeure partie des déplacements s'expliquent donc par l'organisation des G7/G8 mais aussi des sommets sur la Francophonie au Canada. Paradoxalement, la proximité avec le Québec a été une source de refroidissement diplomatique. La France a eu un placement politique ambigu avec le mouvement indépendantiste québécois. Le creux post entre 1967 et 1979 intervient après la visite de De Gaulle ou le président a dit "Vive le Québec libre !" [@diploQuebeclibre]. 
+Le Canada cumule un bon nombre de visites avec 34 au total. C'est un pays membre de l'OTAN, du G7/G8 et dont l'une des régions, le Québec, partage une connivence historique et linguistique avec la France. La majeure partie des déplacements s'explique donc par l'organisation des G7/G8, mais aussi des sommets sur la Francophonie au Canada. Paradoxalement, la proximité avec le Québec a été une source de refroidissement diplomatique. La France a eu un placement politique ambigu avec le mouvement indépendantiste québécois. Le creux post entre 1967 et 1979 intervient après la visite de De Gaulle où le président a dit "Vive le Québec libre !" [@Diploquebeclibre]. 
 
 # A Contrario, des continents bien moins visités
 
@@ -178,19 +185,19 @@ Le Canada cumule un bon nombre de visite avec 34 au total. C'est un pays membre 
 #| fig-height: 8
 #| fig-dpi: 450
 #| fig-env: figure* # Permet d'avoir un figure qui prend 2 colonne
-#| fig-pos: "t" # Position de la figure
 #| out-width: "100%"
 #| fig-align: center
 #| label: fig-carte-asie
-#| fig-cap: "Nombre de visites en Asie selon la période."
+#| fig-cap: "Nombre de visites par pays en Asie selon la période : 1957-1990; 1991-2017."
 
 source("./codes.d/carte_visite_asie.R")
 ```
 
-La France se concentre bien moins sur l'Asie que sur l'Europe et l'Amérique du Nord. Or, entre nos deux périodes étudiées, nous pouvons constater une évolution. En premier lieu, la Chine a gagné un poids très important en matière de visites, passant de 6 à 10 visites en 34 ans à plus de 15 visites en 27 ans. La Chine est devenue un acteur important sur la scène internationale grâce à son intégration à l'économie mondiale (ses zones économiques spéciales [@wikipediaZESChine], son intégration à l'OMC en 2001 [@wikipediaOMC], etc.), à sa population et à son économie [@wikipediaEconomieChine]. Le développement des visites en Chine et en Inde s'inscrit également dans le développement plus global du groupe des BRICS [@wikipediaBRICSPlus].
+La France se concentre bien moins sur l'Asie que sur l'Europe et l'Amérique du Nord. Or, entre nos deux périodes étudiées, nous pouvons constater une évolution ([@fig-carte-asie]). En premier lieu, la Chine a gagné un poids très important en matière de visites, passant de 6 à 10 visites en 34 ans à plus de 15 visites en 27 ans. La Chine est devenue un acteur important sur la scène internationale grâce à son intégration à l'économie mondiale (ses zones économiques spéciales [@wikipediaZESChine], son intégration à l'OMC en 2001 [@wikipediaOMC], etc.), à sa population et à son économie [@wikipediaEconomieChine]. Le développement des visites en Chine et en Inde s'inscrit également dans le développement plus global du groupe des BRICS [@wikipediaBRICSPlus].
+
 Hormis ces évolutions, on peut aussi constater une certaine constance dans les visites auprès des pétromonarchies, explicable par l'importance que revêt le pétrole dans nos économies. On observe également une stabilité des visites au Japon et en Corée du Sud, deux pays très proches des États-Unis depuis la fin de la Seconde Guerre mondiale. Ils occupent aussi le poste de partenaire global au sein de l'OTAN [@wikipediaNATOGlobalPartners].
 
-## Afrique, Amérique centrale et Sud, Océanie, des zones géographiques délaissées
+## Afrique, Amérique du Sud, Océanie, des zones géographiques délaissées
 
 ```{r}
 #| echo: false
@@ -198,14 +205,14 @@ Hormis ces évolutions, on peut aussi constater une certaine constance dans les 
 #| fig-width: 10
 #| fig-height: 8
 #| fig-dpi: 450
-#| out-width: 100%
+#| out-width: 90%
 #| label: fig-carte-afrique
-#| fig-cap: "Nombre de visites en Afrique selon la période."
+#| fig-cap: "Nombre de visites par pays en Afrique selon la période : 1957-1990; 1991-2017."
 
 source("./codes.d/carte_Afrique_pre_post_91.R")
 ```
 
-L'Afrique est loin d'être absente des déplacements diplomatiques, mais ces visites ne concernent pas tous les pays. Entre 1957 et 1990, elles concernent surtout le Maghreb, en particulier l'Algérie, ainsi que d'autres colonies françaises comme le Sénégal, la Côte d'Ivoire, le Gabon ou le Tchad. Cela reflète les liens de la période coloniale. Après 1991, la concentration est encore plus nette : le Maroc et l'Égypte dépassent les dix visites, et la Tunisie, la Côte d'Ivoire et le Gabon restent des destinations fréquentes. L'Afrique du Sud s'ajoute à ces pays. À l'inverse, une grande partie du continent reste peu ou pas visitée sur l'ensemble de la période. C'est le cas de la Corne de l'Afrique, de l'Afrique de l'Est et d'une bonne partie de l'Afrique australe.
+L'Afrique est loin d'être absente des déplacements diplomatiques ([@fig-carte-afrique]), mais ses visites ne concernent pas tous les pays. Entre 1957 et 1990, elles concernent surtout le Maghreb, en particulier l'Algérie, ainsi que d'autres colonies françaises comme le Sénégal, la Côte d'Ivoire, le Gabon ou le Tchad. Cela reflète les liens de la période coloniale. Après 1991, la concentration est encore plus nette : le Maroc et l'Égypte dépassent les dix visites, et la Tunisie, la Côte d'Ivoire et le Gabon restent des destinations fréquentes. L'Afrique du Sud s'ajoute à ces pays. À l'inverse, une grande partie du continent reste peu ou pas visitée sur l'ensemble de la période. C'est le cas de la Corne de l'Afrique, de l'Afrique de l'Est et d'une bonne partie de l'Afrique australe.
 
 ```{r}
 #| echo: false
@@ -213,16 +220,14 @@ L'Afrique est loin d'être absente des déplacements diplomatiques, mais ces vis
 #| fig-width: 10
 #| fig-height: 8
 #| fig-dpi: 450
-#| out-width: 100%
+#| out-width: 90%
 #| label: fig-carte-Am-Sud
-#| fig-cap: "Nombre de visites en Amérique du Sud selon la période."
+#| fig-cap: "Nombre de visites par pays en Amérique du Sud selon la période : 1957-1990; 1991-2017."
 
 source("./codes.d/carte_Amerique_du_Sud_pre_post_91.R")
 ```
 
-Concernant l'Amérique du Sud, avant 1991, la plupart des pays ne reçoivent qu'une ou deux visites. Le Brésil et l'Argentine se distinguent un peu, avec trois à cinq visites chacun. Après 1991, le Brésil devient la seule véritable exception, avec six à dix visites. Cela s'explique par le partenatiat noué avec la France depuis les années 1985 [@diploFranceBresil]. L'Argentine et le Chili restent visités de manière régulière mais modeste. Les autres pays (Pérou, Colombie, Bolivie, Paraguay) ne reçoivent qu'une visite, et le Venezuela n'en reçoit plus aucune. 
-
-
+Concernant l'Amérique du Sud ([@fig-carte-Am-Sud]), avant 1991, la plupart des pays ne reçoivent qu'une ou deux visites. Le Brésil et l'Argentine se distinguent un peu, avec trois à cinq visites chacun. Après 1991, le Brésil devient la seule véritable exception, avec six à dix visites. Cela s'explique par le partenariat noué avec la France depuis les années 1985 [@diploFranceBresil]. L'Argentine et le Chili restent visités de manière régulière mais modeste. Les autres pays (Pérou, Colombie, Bolivie, Paraguay) ne reçoivent qu'une visite, et le Venezuela n'en reçoit plus aucune. 
 
 ```{r}
 #| echo: false
@@ -232,75 +237,12 @@ Concernant l'Amérique du Sud, avant 1991, la plupart des pays ne reçoivent qu'
 #| fig-dpi: 450
 #| out-width: 100%
 #| label: fig-carte-oceanie
-#| fig-cap: "Nombre de visites en Océanie selon la période."
+#| fig-cap: "Nombre de visites par pays en Océanie selon la période : 1957-1990; 1991-2017."
 
 source("./codes.d/carte_Oceanie_pre_post_91.R")
 ```
 
-L'Océanie est le continent le plus délaissé des trois. Avant 1991, l'Australie reçoit deux visites et la Nouvelle-Zélande aucune. Après 1991, la Nouvelle-Zélande ne reçoit qu'une seule visite et l'Australie n'apparaît plus du tout sur la carte. La Papouasie-Nouvelle-Guinée et les États insulaires du Pacifique ne sont jamais visités. Cette absence s'explique certainement, en partie, par l'éloignement géographique. Cela peut aussi s'expliquer par le fait que la France privilégie des visites syr ses ses territoires dans la région (Wallis-et-Futuna, Polynésie Française et Nouvelle-Calédonie) qui ne sont pas compté comme des déplacements à l'étranger.
+L'Océanie est le continent le plus délaissé des trois ([@fig-carte-oceanie]). Avant 1991, l'Australie reçoit deux visites et la Nouvelle-Zélande aucune. Après 1991, la Nouvelle-Zélande ne reçoit qu'une seule visite et l'Australie n'apparaît plus du tout sur la carte. La Papouasie-Nouvelle-Guinée et les États insulaires du Pacifique ne sont jamais visités. Cette absence s'explique certainement, en partie, par l'éloignement géographique. Cela peut aussi s'expliquer par le fait que la France privilégie des visites sur ses territoires dans la région (Wallis-et-Futuna, Polynésie Française et Nouvelle-Calédonie) qui ne sont pas comptées comme des déplacements à l'étranger.
 
-
-
-
-
-
-
-
-
-Sur la période étudier, 12% des déplacements des premiers ministre à l'étranger se sont effectué en Allemagne. 7% en Belgique, 5,5% au RU, 5,3% en Italie, 4,8% au Canada, 4,8% en Espagne, 3,6% en Suisse, 3,3% en Russie (dont URSS), 2,8% aux USA, 2,6% au Portugal, 2,4% en Chine, 2,4% au Maroc
-
-
-Sur notre jeu de données, on constate que le Premier ministre monopolise les déplacements en France et le Président les déplacements à l'étranger. Notre analyse se concentrera sur deux granularité de temps, les déplacements au niveau annuel ou les déplacements effectués sur les mandats présidentiels.
-
-
-# III. Le nombre de pays visité par année (graphique)
-```{r}
-#| echo: false
-#| output: true
-#| fig-width: 10
-#| fig-height: 8
-#| fig-dpi: 450
-#| out-width: 100%
-
-source("./codes.d/graphique_visite_par_annee.R")
-```
-
-
-# IV. Le nombre de pays visité pour chaque mandat (graphique)
-
-```{r}
-#| echo: false
-#| output: true
-#| fig-width: 10
-#| fig-height: 8
-#| fig-dpi: 450
-#| out-width: 100%
-
-source("./codes.d/graphique_nombre_pays_mandats.R")
-```
-La répartition des déplacements entre le seconde mandat de François Mitterrand et le premier mandat de Jacques Chirac. On observe peut de déplacement aux débuts et fin de mandat, rien de surprenent sur ce point.
-
-On avait constaté que la seconde présidence de François Mitterrand et la première présidence de Jacques Chirac était particulièrement active dans leurs déplacements à l'étranger, en tout cas davantage que leurs prédécesseur.
-
-Sur la graphique ci-dessous, on constate que ces déplacements était globalement bien répartie durant le temps de leur mandat, en excluant l'année de début et de fin de mandat. 
-
-Par lecture des données sur cette période on constate que 129 visites ont été effectué par Jacques Chirac, 115 par François Mitterrand et 111 Lionel Jospin sur un total de 447 soit respectivement 28%, 25% et 24% des déplacement de la période sont répartie entre elles.
-
-Lionel Jospin a été premier ministre sous Jacque Chirac, suite à la dissolution de l'assemblée nationale. Le tier de ses déplacements sont répartie entre l'Allemagne (14%), le Royaume Unis (9%), la Belgique (8%), l'Italie (7%), plus d'autres pays européens, et sont en grande partie lié à la construction Européenne de 1997 à 2001.
-
-Le pic d'activité des déplacements à l'étranger sous Jacques Chirac s'explique en bonne partie par l'activité de Lionel Jospin dans la construction Européenne.
-
-Sous le second mandat Mitterrand, l'Allemagne représente 15% des déplacements totaux, le motif de ces déplacements varie entre déplacement en RDA, relations franco-allemande et la construction européenne. A savoir qu'en novembre 1989, le mur de Berlin à pris fin et la réunification allemande a été effectif le 3 octobre 1990.
-
-Cette prévalence de l'Allemagne dans les déplacement à l'étranger n'était pas aussi importante par rapport au mandat précédent de Mitterrand, l'Allemagne ne représentait que 9% des déplacements.
-
-```{r}
-#| echo: false
-#| output: true
-#| fig-width: 10
-#| fig-height: 8
-#| fig-dpi: 450
-#| out-width: 100%
-
-source("./codes.d/graphique_visite_par_annee_1988_to_2002.R")
-```
+\clearpage
+\onecolumn

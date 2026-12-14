@@ -69,7 +69,9 @@ print(
     ) +
     labs(
       x = NULL,
-      y = NULL
+      y = NULL,
+      title = "Fréquence d'apparition des pays parmi les trois premières 
+      destinations présidentielles"
     ) +
     theme_minimal() +
     theme(

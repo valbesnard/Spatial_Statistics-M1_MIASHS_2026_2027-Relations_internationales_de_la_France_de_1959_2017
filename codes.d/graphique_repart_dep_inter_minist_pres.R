@@ -31,7 +31,7 @@ print(
       )
     ) +
     labs(
-      # title = "Répartition des déplacements internationaux",
+      title = "Répartition des déplacements internationaux entre fonctions",
       x = NULL,
       y = "Part des déplacements",
       fill = "Fonction"

@@ -58,7 +58,7 @@ print(ggplot(deplacements_top10,
           date_labels = "%Y"
         ) +
         labs(
-          title = "Répartitions des visites diplomatiques sur les 10 pays les plus visités depuis 1958",
+          title = "Répartitions des visites diplomatiques sur les onze pays les plus visités depuis 1958",
           x = NULL, y = NULL
         ) +
         theme_minimal(base_size = 12) +

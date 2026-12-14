@@ -48,12 +48,15 @@ source("./codes.d/préparation_données.R")
 # Introduction
 
 Nous analyserons, dans ce document, quelques grands axes des relations internationales de la France à travers les déplacements à l'étranger des présidents et premiers ministres sous la Vème République de 1959 à 2017.
-Ce projet s'inscrit dans le cadre du module de "Spatial Statistics" réalisé en première année de Master MIASHS à l'université Lyon 2 afin de montrer notre capacité à mettre en application les enseignants du module sur les packages R "simple features" et/ou "terra".
-Pour la réalisation de ce travail, nous avons exploité les données recensant les déplacements des présidents et premiers ministres depuis 1945 [@dataGouvDeplacements]. Les analyses se basent sur les informations extraites du jeu de données et les connaissances des auteurs sur le sujet, accompagnées de redirection vers les pages Wikipédia adéquates.
-Concernant notre jeu de données, nous avions au départ 2740 lignes puisqu'il contient à la fois les déplacements en France à l'internationale. Après exclusion des déplacements au niveau nationale, nous atteignons les 1257 lignes pour les déplacements entre 1945 et 2018. Pour la période 1959 à 2017, nous avons un registre de 1092 déplacements.
-Dans la construction de nos analyses temporelles, nous avons fait le choix de nous concentrer sur des analyses pré-1991 et post-1991. Nous faisons le choix de définir une date pivot puisque sur la période 1959 à 2017, les cartes et rapports mondiaux ont beaucoup évolué. Nous faisons le choix de cette année pivot parce qu'elle représente la fin de la guerre froide avec la dislocation de l'URSS. Mais aussi car d'autres évènements qui nous semblaient importants se déroulent : la chute du mur de Berlin en novembre 1989 et la réunification allemande en octobre 1990; la demande d'adhésion de la Chine au General Agreement on Tariffs and Trade (GATT) dans les années 80 et 90; la dislocation de la Yougoslavie en juin 1991...
+Ce projet s'inscrit dans le cadre du module de "Spatial Statistics" réalisé en première année de Master MIASHS à l'université Lyon 2 afin de montrer notre capacité à mettre en application les enseignements du module sur les packages R "simple features" et/ou "terra".
+Pour la réalisation de ce travail, nous avons exploité les données recensant les déplacements des présidents et premiers ministres depuis 1945 [@dataGouvDeplacements]. Les analyses se basent sur les informations extraites du jeu de données et nos connaissances sur le sujet, accompagnées de redirection vers les pages Wikipédia adéquates.
+Concernant notre jeu de données, nous avions au départ 2740 lignes pour les déplacements en France et à l'internationale. Après exclusion des déplacements au niveau national, nous atteignons les 1257 lignes pour les déplacements entre 1945 et 2018. Sur la période 1959 à 2017, nous avons un registre de 1092 déplacements auquel nous avons supprimé 28 entrées qui faisaient doublon. Au total, nous avons 1064 déplacements pour notre analyse.
+Dans le cadre de nos analyses temporelles, nous avons choisi de distinguer deux périodes : la première s'étendant de 1959 à 1990, et la seconde de 1991 à 2017. Nous faisons le choix de cette distinction puisque entre 1959 et 2017, les cartes et les relations internationales ont connu de nombreuses évolutions. Nous avons pris pour date pivot 1991 pour sa symbolique de fin de la guerre froide avec la dislocation de l'URSS. De plus, aux alentours de cette même date, d'autres évènements importants pour notre analyse se sont produits : la chute du mur de Berlin et réunification allemande entre novembre 1989 et octobre 1990 ; la demande d'adhésion de la Chine au General Agreement on Tariffs and Trade (GATT) (prédécesseur à l'OMC) dans les années 1980 et 1990; la dislocation de la Yougoslavie en juin 1991; la signature du traité de Maastricht en 1992...
 
-# Quel fonction prédomine dans les déplacements à l'étranger ?
+# Quelle fonction prédomine dans les déplacements à l'international ?
+
+Avant de commencer à analyser les relations internationales de la France et leur évolution. Nous souhaitons d'abord nous demander, quelle fonction, parmi le Premier ministre et le Président de la République, effectue les déplacements à l'international.
+Sur un total de 1064 déplacements, le Président de la République a effectué 660 déplacements (~62%) et le Premier ministre 404 déplacements (~38%) ([@fig-repartition-deplacement-etranger]).
 
 ```{r}
 #| echo: false
@@ -68,7 +71,7 @@ Dans la construction de nos analyses temporelles, nous avons fait le choix de no
 source("./codes.d/graphique_repart_dep_inter_minist_pres.R")
 ```
 
-On constate qu'en nombre de déplacements à l'étranger [@fig-repartition-deplacement-etranger], le président de la République représente davantage la France à l'internationale. Ce constat ne surprend pas tant que ça puisque la gestion des affaires étrangères est souvent déléguée au président de la République ; pour autant, presque 38% des déplacements à l'internationale sont réalisés par le Premier ministre.
+Lorsque l'on se penche sur la répartition des 404 déplacements des Premiers ministre, on constate un large déséquilibre puisque plus du quart (~27%) des déplacements ont été effectués par Lionel Jospin durant la cohabitation sous le premier mandat de Jacques Chirac de 1997 à 2002. Un autre quart (~16%) des déplacements à l'étranger ont été réalisés par Jean-Pierre Raffarin, Premier ministre successeur à Lionel Jospin de 2002 à 2005 suite à la réélection de Jacques Chirac et sa nouvelle majorité à l'Assemblée nationale. Nous constatons aussi que les déplacements effectués par les Premiers ministres se concentrent surtout sur quelques pays européens ([@fig-top-pm]).
 
 ```{r}
 #| echo: false
@@ -77,12 +80,15 @@ On constate qu'en nombre de déplacements à l'étranger [@fig-repartition-depla
 #| fig-height: 8
 #| fig-dpi: 450
 #| out-width: 75%
+#| fig-cap: "Principales destinations internationales des Premiers ministres."
+#| label: fig-top-pm
 
 source("./codes.d/graphique_top_pm.R")
 ```
 
-Parmi les 5 pays les plus visités par le Premier ministre, on constate une large prédominance des pays européens (soit 30,4% au global) et plus spécifiquement quatre membres de la Communauté européenne du charbon et de l'acier (future Union Européenne) [@wikipediaCECA], dont trois des membres fondateurs. Par ailleurs, la Belgique héberge une partie des institutions européennes et depuis tes traités de l’Élysée et d’Aix-la-Chapelle 1963, un fort lien diplomatique s'est tissé via des partenariats entre l'Allemagne et la France [@diploCooperationFrancoAllemande].
-En conclusion de cette première partie, nous pourrons retenir que le Président de la République réalise la grande majorité des déplacements à l'étranger. Pour autant, le Premier ministre a un poids dans ces relations internationale quand elle concerne plus particulièrement l'Europe.
+Dans les cinq pays les plus visités par le Premier ministre, quatre pays européens concentrent à eux seuls 30,4% des déplacements. Cette large prédominance, peut s'expliquer par une suite de facteurs, il s'agit d'abord des pays frontaliers (terrestre ou maritime) à la France. De plus, ceux sont quatre membres historiques de la Communauté européenne du charbon et de l'acier (future Union Européenne) [@wikipediaCECA], dont trois des membres fondateurs. La Belgique héberge une partie des institutions européennes. Et l'Allemagne et la France ont tissé un fort lien diplomatique via des partenariats depuis les traités de l’Élysée et d’Aix-la-Chapelle en 1963 [@diploCooperationFrancoAllemande]. La mention du Canada peut surprendre, excepté que dans le cadre de l'OIF [@wikipediaOIF], la France entretient des liens diplomatiques avec les nations francophones et certaines région tel que le Québec.
+En conclusion de cette première partie, le Président de la République effectue la majorité des déplacements internationaux. De plus, par l'observation des pays de déplacement des Premiers ministres, nous concluons qu'ils ont des responsabilités dans les relations européennes. Pour renforcer cette idée, le pic des déplacements des Premiers ministres sous Lionel Jospin et Jean-Pierre Raffarin de 1997 à 2005 concorde avec la construction européenne : le Traité d'Amsterdam (1997) ; la naissance de l'euro (1999) ; le Traité de Nice (2000) [@wikipediaUE].
+Dans la suite de ce document, nous nous intéresserons sur quels sont les zones privilégiés par la France puis celles où les déplacements se font beaucoup plus rare.
 
 # Des continents privilégiés par la France
 
@@ -154,16 +160,8 @@ Le Canada est aussi un grand allié de la France, membre de l'OTAN ce qui expliq
 source("./codes.d/carte_visite_asie.R")
 ```
 
-Sous la Ve République, l'intérêt de la France est différent :
-- Grossi différence entre un échelle sur 34 ans et 27 ans
-- Ouverture de la Chine au commerce mondiale
-https://fr.wikipedia.org/wiki/Zone_%C3%A9conomique_sp%C3%A9ciale_en_Chine
-https://fr.wikipedia.org/wiki/Accord_g%C3%A9n%C3%A9ral_sur_les_tarifs_douaniers_et_le_commerce
-https://fr.wikipedia.org/wiki/Organisation_mondiale_du_commerce
-- Pays qui ont commencer à émerger économiquement dans la région
-https://fr.wikipedia.org/wiki/BRICS%2B
-- (pré-1991) Pour le Japon, un acteur économique majeur dans la région (avant l'explosion de la bulle spéculative de 29 décembre 1989)
-https://fr.wikipedia.org/wiki/%C3%88re_Heisei#%C3%89conomie
+La France se concentre bien moins sur l'Asie que sur l'Europe et l'Amérique du Nord. Or, entre nos deux périodes étudiées, nous pouvons constater une évolution. En premier lieu, la Chine a gagné un poids très important en matière de visites, passant de 6 à 10 visites en 34 ans à plus de 15 visites en 27 ans. La Chine est devenue un acteur important sur la scène internationale grâce à son intégration à l'économie mondiale (ses zones économiques spéciales [@wikipediaZESChine], son intégration à l'OMC en 2001 [@wikipediaOMC], etc.), à sa population et à son économie [@wikipediaEconomieChine]. Le développement des visites en Chine et en Inde s'inscrit également dans le développement plus global du groupe des BRICS [@wikipediaBRICSPlus].
+Hormis ces évolutions, on peut aussi constater une certaine constance dans les visites auprès des pétromonarchies, explicable par l'importance que revêt le pétrole dans nos économies. On observe également une stabilité des visites au Japon et en Corée du Sud, deux pays très proches des États-Unis depuis la fin de la Seconde Guerre mondiale. Ils occupent aussi le poste de partenaire global au sein de l'OTAN [@wikipediaNATOGlobalPartners].
 
 ## Afrique, Amérique centrale et Sud, Océanie, des zones géographiques délaissées
 

@@ -15,7 +15,7 @@ print(
   ) +
     geom_col(width = 0.6) +
     geom_text(
-      aes(label = scales::percent(proportion, accuracy = 0.1)),
+      aes(label = scales::percent(proportion, accuracy = 0.01)),
       position = position_stack(vjust = 0.5),
       color = "white",
       size = 5
@@ -26,12 +26,12 @@ print(
     ) +
     scale_fill_manual(
       values = c(
-        "Président de la République" = "#6A4C93",
-        "Premier ministre" = "#F4A261"
+        "Président de la République" = "#0077C7",
+        "Premier ministre" = "#c75200"
       )
     ) +
     labs(
-      title = "Répartition des déplacements internationaux",
+      # title = "Répartition des déplacements internationaux",
       x = NULL,
       y = "Part des déplacements",
       fill = "Fonction"

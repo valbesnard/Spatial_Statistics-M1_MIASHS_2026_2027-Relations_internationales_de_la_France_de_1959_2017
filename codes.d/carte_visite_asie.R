@@ -56,8 +56,7 @@ carte_asie <- bind_rows(
     categorie = case_when(
       nombre_de_visite == 0 ~ "0",
       nombre_de_visite == 1 ~ "1",
-      nombre_de_visite == 2 ~ "2",
-      nombre_de_visite <= 5 ~ "3 - 5",
+      nombre_de_visite <= 5 ~ "2 - 5",
       nombre_de_visite <= 10 ~ "6 - 10",
       nombre_de_visite <= 15 ~ "11 - 15",
       TRUE ~ "> 15"
@@ -76,14 +75,13 @@ print(
       name = "Nombre de visites",
       values = c(
         "0"       = "#D9D9D9",
-        "1"       = "#EFEDF5",
-        "2"       = "#DADAEB",
-        "3 - 5"   = "#BCBDDC",
-        "6 - 10"  = "#9E9AC8",
-        "11 - 15" = "#756BB1",
-        "> 15"    = "#3F007D"
+        "1"       = "#F29A9A",
+        "2 - 5"   = "#D16262",
+        "6 - 10"  = "#B53737",
+        "11 - 15" = "#7A1B1B",
+        "> 15"    = "#400000"
       ),
-      breaks = c("0", "1", "2", "3 - 5", "6 - 10", "11 - 15", "> 15"),
+      breaks = c("0", "1", "2 - 5", "6 - 10", "11 - 15", "> 15"),
       drop = FALSE
     ) +
     theme_void() +

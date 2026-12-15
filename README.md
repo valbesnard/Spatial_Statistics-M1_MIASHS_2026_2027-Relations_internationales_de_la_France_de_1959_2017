@@ -22,12 +22,14 @@ Le projet a été réalisé par Valentin BESNARD et Alec DE BONET D’OLEON.
 
 `references.bib` : Fichier servant à la génération de la bibliographie.
 
-## Pré-requis
+## Pré-requis à la récupération du projet
 
 ### Git
 
 - [Installation pour Windows](https://git-scm.com/install/windows)
 - [Installation pour Linux](https://git-scm.com/install/linux)
+
+## Pré-requis à l'exécution du projet
 
 ### R
 
@@ -57,6 +59,10 @@ install.packages(c(
   "countrycode"
 ))
 ```
+
+### LaTeX
+
+[Tinytex](https://github.com/rstudio/tinytex-releases) est suffisant.
 
 ## Récupération du projet
 
